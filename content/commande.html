@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Commander — Belnia Bag</title>
+  <link rel="stylesheet" href="../style/main.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    .commande-wrapper { background: var(--off-white); min-height: 100vh; padding-bottom: 4rem; }
+    .commande-page-hero {
+      background: linear-gradient(135deg, var(--violet-pale), var(--violet-light));
+      padding: 3rem 2rem 2rem; border-bottom: var(--border);
+    }
+    .commande-page-hero h1 { margin-bottom: 0.3rem; }
+    .commande-page-hero p { color: var(--text-light); font-size: 0.9rem; }
+    .steps {
+      display: flex; gap: 0; margin-top: 1.5rem;
+      background: white; border-radius: 100px;
+      border: var(--border); overflow: hidden;
+      max-width: 500px; display: inline-flex;
+    }
+    .step {
+      padding: 8px 20px; font-size: 0.78rem; font-weight: 600;
+      letter-spacing: 0.05em; color: var(--text-light);
+      display: flex; align-items: center; gap: 6px;
+    }
+    .step.active { background: var(--violet-deep); color: white; border-radius: 100px; }
+    .step-num {
+      width: 20px; height: 20px; border-radius: 50%;
+      background: rgba(124,77,204,0.15); color: var(--violet-deep);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.7rem; font-weight: 700;
+    }
+    .step.active .step-num { background: rgba(255,255,255,0.25); color: white; }
+    .card-input-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 0.8rem; }
+    .card-icon-badge {
+      background: var(--violet-pale); border: var(--border);
+      border-radius: 6px; padding: 5px 12px;
+      font-size: 0.72rem; font-weight: 700; color: var(--violet-deep);
+    }
+    .success-modal {
+      display: none; position: fixed; inset: 0; z-index: 9999;
+      background: rgba(26,10,46,0.6); backdrop-filter: blur(8px);
+      align-items: center; justify-content: center;
+    }
+    .success-modal.show { display: flex; }
+    .success-modal-card {
+      background: white; border-radius: 24px;
+      padding: 3rem 2.5rem; max-width: 480px; width: 90%;
+      text-align: center; box-shadow: 0 30px 80px rgba(74,26,138,0.25);
+      animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.85); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .success-icon {
+      width: 80px; height: 80px; border-radius: 50%;
+      background: linear-gradient(135deg, #d6f5e0, #9ae6b4);
+      margin: 0 auto 1.5rem; display: flex; align-items: center;
+      justify-content: center; font-size: 2.2rem; color: #276749;
+    }
+    .order-number {
+      background: var(--violet-pale); border: var(--border);
+      border-radius: var(--radius-sm); padding: 0.75rem 1.5rem;
+      font-family: var(--font-title); font-size: 1.1rem; font-weight: 700;
+      color: var(--violet-deep); margin: 1rem 0; letter-spacing: 0.1em;
+    }
+    .paypal-box {
+      background: #003087; border-radius: var(--radius-sm);
+      padding: 1.2rem; text-align: center; margin-top: 0.8rem;
+      display: none;
+    }
+    .paypal-box.show { display: block; }
+    .paypal-btn {
+      background: #ffc439; color: #003087;
+      border: none; border-radius: 100px;
+      padding: 12px 32px; font-weight: 800;
+      font-size: 1rem; cursor: pointer;
+    }
+    .paypal-btn:hover { background: #ffce5a; }
+  </style>
+</head>
+<body class="commande-wrapper">
+
+<div id="custom-cursor"></div>
+
+<header>
+  <nav>
+    <a href="../index.html" class="nav-logo">Belnia <span>Bag</span></a>
+    <ul class="nav-links">
+      <li><a href="../index.html">Accueil</a></li>
+      <li><a href="produits.html">Boutique</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="currency-selector">
+        <button class="currency-btn">🇪🇺 EUR <span style="font-size:0.7rem">▼</span></button>
+        <div class="currency-dropdown">
+          <div class="currency-option selected" data-currency="EUR">🇪🇺 Euro (€)</div>
+          <div class="currency-option" data-currency="DZD">🇩🇿 Dinar (DA)</div>
+          <div class="currency-option" data-currency="USD">🇺🇸 Dollar ($)</div>
+        </div>
+      </div>
+      <a href="connexion.html" class="nav-icon-btn user-nav-btn" title="Mon compte">
+        <i class="fa-regular fa-user"></i>
+      </a>
+    </div>
+  </nav>
+</header>
+
+<div class="commande-page-hero">
+  <div style="max-width:1200px;margin:0 auto">
+    <span class="section-badge">✦ Finaliser</span>
+    <h1>Votre Commande</h1>
+    <p>Vous êtes à une étape de recevoir votre pièce d'exception.</p>
+    <div class="steps">
+      <div class="step active"><span class="step-num">1</span> Livraison</div>
+      <div class="step active"><span class="step-num">2</span> Paiement</div>
+      <div class="step"><span class="step-num">3</span> Confirmation</div>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="commande-page" id="commande-main">
+    <div>
+      <div class="commande-card">
+        <h3 class="commande-section-title">
+          <i class="fa-solid fa-location-dot" style="color:var(--violet-deep)"></i> Adresse de livraison
+        </h3>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Prénom *</label>
+            <input type="text" class="form-input" id="c-prenom" placeholder="Votre prénom" />
+            <span class="error-msg" id="err-c-prenom"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Nom *</label>
+            <input type="text" class="form-input" id="c-nom" placeholder="Votre nom" />
+            <span class="error-msg" id="err-c-nom"></span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Email *</label>
+          <input type="email" class="form-input" id="c-email" placeholder="Pour la confirmation" />
+          <span class="error-msg" id="err-c-email"></span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Téléphone *</label>
+          <div style="display:flex;gap:8px">
+            <select class="form-input" id="c-phone-select" style="appearance:auto;width:165px;flex-shrink:0">
+              <option value="">Pays</option>
+              <option value="DZ" selected>🇩🇿 Algérie</option>
+              <option value="FR">🇫🇷 France</option>
+              <option value="MA">🇲🇦 Maroc</option>
+              <option value="TN">🇹🇳 Tunisie</option>
+              <option value="BE">🇧🇪 Belgique</option>
+              <option value="CH">🇨🇭 Suisse</option>
+              <option value="CA">🇨🇦 Canada</option>
+              <option value="US">🇺🇸 États-Unis</option>
+              <option value="GB">🇬🇧 Royaume-Uni</option>
+              <option value="DE">🇩🇪 Allemagne</option>
+              <option value="ES">🇪🇸 Espagne</option>
+              <option value="IT">🇮🇹 Italie</option>
+              <option value="NL">🇳🇱 Pays-Bas</option>
+              <option value="PT">🇵🇹 Portugal</option>
+              <option value="AE">🇦🇪 Émirats Arabes Unis</option>
+              <option value="SA">🇸🇦 Arabie Saoudite</option>
+              <option value="EG">🇪🇬 Égypte</option>
+              <option value="SN">🇸🇳 Sénégal</option>
+              <option value="CI">🇨🇮 Côte d'Ivoire</option>
+              <option value="CM">🇨🇲 Cameroun</option>
+              <option value="TR">🇹🇷 Turquie</option>
+              <option value="BR">🇧🇷 Brésil</option>
+              <option value="MX">🇲🇽 Mexique</option>
+              <option value="AU">🇦🇺 Australie</option>
+              <option value="JP">🇯🇵 Japon</option>
+            </select>
+            <input type="text" class="form-input" id="c-phone-country" value="+213"
+              style="width:65px;text-align:center;background:#eee;" readonly />
+            <input type="tel" class="form-input" id="c-phone"
+              placeholder="0612345678" maxlength="10"
+              oninput="this.value=this.value.replace(/\D/g,'')" style="flex:1" />
+          </div>
+          <span class="error-msg" id="err-c-phone"></span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Adresse *</label>
+          <input type="text" class="form-input" id="c-adresse" placeholder="Numéro et nom de rue" />
+          <span class="error-msg" id="err-c-adresse"></span>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Ville *</label>
+            <input type="text" class="form-input" id="c-ville" placeholder="Votre ville" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Code Postal *</label>
+            <input type="text" class="form-input" id="c-cp" placeholder="00000"
+              maxlength="5" oninput="this.value=this.value.replace(/\D/g,'')" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Pays *</label>
+          <select class="form-input" id="c-pays" style="appearance:auto">
+            <option value="">Sélectionner un pays</option>
+            <option value="DZ" selected>🇩🇿 Algérie</option>
+            <option value="FR">🇫🇷 France</option>
+            <option value="MA">🇲🇦 Maroc</option>
+            <option value="TN">🇹🇳 Tunisie</option>
+            <option value="BE">🇧🇪 Belgique</option>
+            <option value="CH">🇨🇭 Suisse</option>
+            <option value="CA">🇨🇦 Canada</option>
+            <option value="US">🇺🇸 États-Unis</option>
+            <option value="GB">🇬🇧 Royaume-Uni</option>
+            <option value="DE">🇩🇪 Allemagne</option>
+            <option value="ES">🇪🇸 Espagne</option>
+            <option value="IT">🇮🇹 Italie</option>
+            <option value="NL">🇳🇱 Pays-Bas</option>
+            <option value="PT">🇵🇹 Portugal</option>
+            <option value="AE">🇦🇪 Émirats Arabes Unis</option>
+            <option value="SA">🇸🇦 Arabie Saoudite</option>
+            <option value="EG">🇪🇬 Égypte</option>
+            <option value="SN">🇸🇳 Sénégal</option>
+            <option value="CI">🇨🇮 Côte d'Ivoire</option>
+            <option value="CM">🇨🇲 Cameroun</option>
+            <option value="TR">🇹🇷 Turquie</option>
+            <option value="BR">🇧🇷 Brésil</option>
+            <option value="MX">🇲🇽 Mexique</option>
+            <option value="AU">🇦🇺 Australie</option>
+            <option value="JP">🇯🇵 Japon</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="commande-card">
+        <h3 class="commande-section-title">
+          <i class="fa-solid fa-truck" style="color:var(--violet-deep)"></i> Mode de livraison
+        </h3>
+        <div class="payment-methods">
+          <label class="payment-option selected" onclick="selectDelivery(this, 0)">
+            <input type="radio" name="delivery" value="standard" checked />
+            <span class="payment-option-icon">📦</span>
+            <div class="payment-option-label">
+              <strong>Livraison Standard</strong><br>
+              <span style="font-size:0.78rem;color:var(--text-light)">5–7 jours ouvrés</span>
+            </div>
+            <strong style="color:var(--violet-deep);font-size:0.85rem">Gratuit</strong>
+          </label>
+          <label class="payment-option" onclick="selectDelivery(this, 15)">
+            <input type="radio" name="delivery" value="express" />
+            <span class="payment-option-icon">⚡</span>
+            <div class="payment-option-label">
+              <strong>Livraison Express</strong><br>
+              <span style="font-size:0.78rem;color:var(--text-light)">2–3 jours ouvrés</span>
+            </div>
+            <strong style="color:var(--violet-deep);font-size:0.85rem">+15 €</strong>
+          </label>
+          <label class="payment-option" onclick="selectDelivery(this, 35)">
+            <input type="radio" name="delivery" value="premium" />
+            <span class="payment-option-icon">👑</span>
+            <div class="payment-option-label">
+              <strong>Livraison Premium</strong><br>
+              <span style="font-size:0.78rem;color:var(--text-light)">24h — Emballage cadeau offert</span>
+            </div>
+            <strong style="color:var(--violet-deep);font-size:0.85rem">+35 €</strong>
+          </label>
+        </div>
+      </div>
+
+      <div class="commande-card">
+        <h3 class="commande-section-title">
+          <i class="fa-solid fa-credit-card" style="color:var(--violet-deep)"></i> Mode de paiement
+        </h3>
+
+        <div class="payment-methods">
+          <label class="payment-option selected" onclick="showPayment('visa', this)">
+            <input type="radio" name="payment" value="visa" checked />
+            <span class="payment-option-icon">💳</span>
+            <div class="payment-option-label">
+              <strong>Carte Bancaire</strong><br>
+              <span style="font-size:0.78rem;color:var(--text-light)">Visa, Mastercard, CB</span>
+            </div>
+            <div style="display:flex;gap:4px">
+              <span class="card-icon-badge">VISA</span>
+              <span class="card-icon-badge">MC</span>
+            </div>
+          </label>
+
+          <label class="payment-option" onclick="showPayment('edahabia', this)">
+            <input type="radio" name="payment" value="edahabia" />
+            <span class="payment-option-icon">🟢</span>
+            <div class="payment-option-label">
+              <strong>Carte Edahabia</strong><br>
+              <span style="font-size:0.78rem;color:var(--text-light)">Paiement électronique Algérie Poste</span>
+            </div>
+            <span class="card-icon-badge" style="background:#1a6b4a;color:white;border-color:#1a6b4a">CCP</span>
+          </label>
+
+          <label class="payment-option" onclick="showPayment('cib', this)">
+            <input type="radio" name="payment" value="cib" />
+            <span class="payment-option-icon">🏦</span>
+            <div class="payment-option-label">
+              <strong>Carte CIB / Interbancaire</strong><br>
+              <span style="font-size:0.78rem;color:var(--text-light)">Toutes banques algériennes</span>
+            </div>
+            <span class="card-icon-badge">CIB</span>
+          </label>
+
+          <label class="payment-option" onclick="showPayment('paypal', this)">
+            <input type="radio" name="payment" value="paypal" />
+            <span class="payment-option-icon">🔵</span>
+            <div class="payment-option-label">
+              <strong>PayPal</strong><br>
+              <span style="font-size:0.78rem;color:var(--text-light)">Paiement sécurisé PayPal</span>
+            </div>
+            <span class="card-icon-badge" style="background:#003087;color:white;border-color:#003087">PayPal</span>
+          </label>
+        </div>
+
+        <div class="card-details show" id="details-visa">
+          <div class="form-group" style="margin-top:1rem">
+            <label class="form-label">Numéro de carte</label>
+            <input type="text" class="form-input" id="card-num"
+              placeholder="1234 5678 9012 3456" maxlength="19"
+              oninput="formatCardNum(this)" />
+          </div>
+          <div class="card-input-grid">
+            <div class="form-group">
+              <label class="form-label">Titulaire</label>
+              <input type="text" class="form-input" id="card-name"
+                placeholder="NOM PRÉNOM" style="text-transform:uppercase" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Expiration</label>
+              <input type="text" class="form-input" id="card-exp"
+                placeholder="MM/AA" maxlength="5" oninput="formatExpiry(this)" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">CVV</label>
+              <input type="text" class="form-input" id="card-cvv"
+                placeholder="123" maxlength="3"
+                oninput="this.value=this.value.replace(/\D/g,'')" />
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;margin-top:0.5rem;font-size:0.75rem;color:var(--text-light)">
+            <i class="fa-solid fa-lock" style="color:var(--violet-deep)"></i> Paiement crypté 256-bit SSL sécurisé
+          </div>
+        </div>
+
+        <div class="card-details" id="details-edahabia">
+          <div class="form-group" style="margin-top:1rem">
+            <label class="form-label">Titulaire de la carte</label>
+            <input type="text" class="form-input" placeholder="NOM PRÉNOM"
+              style="text-transform:uppercase" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Numéro de carte</label>
+            <input type="text" class="form-input"
+              placeholder="0000 0000 0000 0000" maxlength="19"
+              oninput="formatCardNum(this)" />
+          </div>
+          <div class="card-input-grid">
+            <div class="form-group">
+              <label class="form-label">Expiration</label>
+              <input type="text" class="form-input" placeholder="MM/AA"
+                maxlength="5" oninput="formatExpiry(this)" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">CVV</label>
+              <input type="text" class="form-input" placeholder="123"
+                maxlength="3" oninput="this.value=this.value.replace(/\D/g,'')" />
+            </div>
+          </div>
+          <div class="form-group" style="margin-top:1rem">
+            <label class="form-label">Numéro de compte CCP</label>
+            <div style="display:flex;gap:8px;align-items:center">
+              <input type="text" class="form-input" id="ccp-num"
+                placeholder="00000000000" maxlength="11"
+                oninput="this.value=this.value.replace(/\D/g,'')" style="flex:1" />
+              <span style="color:var(--text-light);font-weight:600">/</span>
+              <input type="text" class="form-input" id="ccp-cle"
+                placeholder="Clé" maxlength="2"
+                oninput="this.value=this.value.replace(/\D/g,'')" style="width:70px" />
+            </div>
+          </div>
+        </div>
+
+        <div class="card-details" id="details-cib">
+          <div class="form-group" style="margin-top:1rem">
+            <label class="form-label">Numéro de carte CIB</label>
+            <input type="text" class="form-input" id="cib-num"
+              placeholder="0000 0000 0000 0000" maxlength="19"
+              oninput="formatCardNum(this)" />
+          </div>
+          <div class="card-input-grid">
+            <div class="form-group">
+              <label class="form-label">Titulaire</label>
+              <input type="text" class="form-input" placeholder="NOM PRÉNOM"
+                style="text-transform:uppercase" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Expiration</label>
+              <input type="text" class="form-input" placeholder="MM/AA"
+                maxlength="5" oninput="formatExpiry(this)" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">CVV</label>
+              <input type="text" class="form-input" placeholder="123"
+                maxlength="3" oninput="this.value=this.value.replace(/\D/g,'')" />
+            </div>
+          </div>
+        </div>
+
+        <div class="card-details" id="details-paypal">
+          <div class="paypal-box show">
+            <p style="color:rgba(255,255,255,0.8);font-size:0.82rem;margin-bottom:1rem">
+              Vous serez redirigé vers PayPal pour finaliser le paiement de manière sécurisée.
+            </p>
+            <button class="paypal-btn" onclick="handlePayPal()">
+              Pay<span style="color:#009cde">Pal</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div>
+      <div class="order-summary">
+        <h3>Récapitulatif</h3>
+        <div id="order-items"></div>
+        <hr style="border:none;border-top:var(--border);margin:1rem 0" />
+        <div class="order-line">
+          <span>Sous-total</span>
+          <span id="subtotal">—</span>
+        </div>
+        <div class="order-line">
+          <span>Livraison</span>
+          <span id="delivery-cost">Gratuit</span>
+        </div>
+        <div class="order-line total">
+          <span>Total</span>
+          <span id="total-display">—</span>
+        </div>
+
+        <button class="place-order-btn" onclick="placeOrder()">
+          <i class="fa-solid fa-lock"></i> Passer la commande
+        </button>
+
+        <div style="display:flex;align-items:center;justify-content:center;gap:6px;margin-top:1rem;font-size:0.72rem;color:var(--text-light)">
+          <i class="fa-solid fa-shield-halved" style="color:var(--violet-deep)"></i>
+          Paiement 100% sécurisé · Remboursement garanti
+        </div>
+
+        <div style="margin-top:1.5rem;padding-top:1rem;border-top:var(--border)">
+          <div style="font-size:0.75rem;font-weight:600;color:var(--text-light);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:0.75rem">Nous acceptons</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <span class="payment-icon" style="font-size:0.7rem;border-radius:6px">VISA</span>
+            <span class="payment-icon" style="font-size:0.7rem;border-radius:6px">Mastercard</span>
+            <span class="payment-icon" style="font-size:0.7rem;border-radius:6px">PayPal</span>
+            <span class="payment-icon" style="font-size:0.7rem;border-radius:6px">Edahabia</span>
+            <span class="payment-icon" style="font-size:0.7rem;border-radius:6px">CIB</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<div class="success-modal" id="success-modal">
+  <div class="success-modal-card">
+    <div class="success-icon">✓</div>
+    <h2 style="font-family:var(--font-title);font-size:1.8rem;margin-bottom:0.5rem">Commande confirmée !</h2>
+    <p style="color:var(--text-light);font-size:0.9rem">Merci pour votre confiance. Votre pièce d'exception est en cours de préparation.</p>
+    <div class="order-number" id="order-number-display">#BN-000000</div>
+    <p style="font-size:0.82rem;color:var(--text-light);margin-bottom:2rem">
+      Une confirmation a été envoyée à votre adresse email.
+    </p>
+    <a href="../index.html" class="btn-primary" style="display:inline-flex">
+      <i class="fa-solid fa-house"></i> Retour à l'accueil
+    </a>
+  </div>
+</div>
+
+<div class="toast-container"></div>
+
+<script src="../javascript/boutique.js"></script>
+<script src="../javascript/auth.js"></script>
+<script>
+
+  let deliveryCost = 0;
+
+  function fmt(val) {
+    if (currentCurrency === "EUR") return "€" + val.toLocaleString("fr-FR");
+    if (currentCurrency === "USD") return "$" + val.toLocaleString();
+    return val.toLocaleString() + " DA";
+  }
+
+  function selectDelivery(el, cost) {
+    deliveryCost = cost;
+    document.querySelectorAll(".payment-option").forEach(o => o.classList.remove("selected"));
+    el.classList.add("selected");
+    updateSummary();
+  }
+
+  function showPayment(type, el) {
+    document.querySelectorAll('.payment-option').forEach(o => o.classList.remove('selected'));
+    el.classList.add('selected');
+    ['visa', 'edahabia', 'cib', 'paypal'].forEach(t => {
+      const d = document.getElementById('details-' + t);
+      if (d) d.classList.remove('show');
+    });
+    const target = document.getElementById('details-' + type);
+    if (target) target.classList.add('show');
+  }
+
+  function formatCardNum(input) {
+    let val = input.value.replace(/\D/g, '').replace(/(.{4})/g, '$1 ').trim();
+    input.value = val;
+  }
+
+  function formatExpiry(input) {
+  let val = input.value.replace(/\D/g, '');
+  
+  if (val.length >= 2) {
+    val = val.slice(0, 2) + '/' + val.slice(2, 4);
+  }
+  
+  input.value = val;
+
+  if (val.length === 5) {
+    const parts = val.split('/');
+    const month = parseInt(parts[0]);
+    const year = 2000 + parseInt(parts[1]);
+    
+    const now = new Date();
+    const currentYear = now.getFullYear();
+    const currentMonth = now.getMonth() + 1;
+    const maxYear = currentYear + 10;
+
+    let errMsg = input.parentElement.querySelector('.expiry-error');
+    if (!errMsg) {
+      errMsg = document.createElement('span');
+      errMsg.className = 'expiry-error';
+      errMsg.style.cssText = 'color:red;font-size:0.75rem;display:block;margin-top:4px';
+      input.parentElement.appendChild(errMsg);
+    }
+
+    if (month < 1 || month > 12) {
+      input.style.borderColor = "red";
+      errMsg.textContent = "⚠ Le mois doit être entre 01 et 12";
+    } else if (year < currentYear || (year === currentYear && month < currentMonth)) {
+      input.style.borderColor = "red";
+      errMsg.textContent = "⚠ Cette carte est expirée";
+    } else if (year > maxYear) {
+      input.style.borderColor = "red";
+      errMsg.textContent = `⚠ L'année ne peut pas dépasser ${maxYear}`;
+    } else {
+      input.style.borderColor = "var(--violet-deep)";
+      errMsg.textContent = "";
+    }
+  }
+}
+
+  function handlePayPal() {
+    showToast("🔵 Redirection vers PayPal…");
+    setTimeout(() => { placeOrder(); }, 1500);
+  }
+
+  function updateSummary() {
+    const cart = getCart();
+    const subtotal = getCartTotal();
+    const total = subtotal + deliveryCost;
+
+    document.getElementById("subtotal").textContent = fmt(subtotal);
+    document.getElementById("delivery-cost").textContent = deliveryCost === 0 ? "Gratuit" : fmt(deliveryCost);
+    document.getElementById("total-display").textContent = fmt(total);
+
+    const itemsEl = document.getElementById("order-items");
+    if (!itemsEl) return;
+
+    if (cart.length === 0) {
+      itemsEl.innerHTML = '<p style="text-align:center;color:var(--text-light);font-size:0.85rem;padding:1rem 0">Panier vide — <a href="produits.html" style="color:var(--violet-deep)">Ajouter des produits</a></p>';
+      return;
+    }
+
+    itemsEl.innerHTML = cart.map(item => {
+      let cleanImgSrc = item.image || '';
+      if (!cleanImgSrc.startsWith('../') && !cleanImgSrc.startsWith('http')) {
+        cleanImgSrc = '../photos/' + cleanImgSrc.replace('photos/', '').replace('../', '');
+      }
+      let singlePrice = 0;
+      if (item.price) {
+        singlePrice = typeof item.price === 'object' ? (item.price[currentCurrency] || 0) : parseFloat(item.price);
+      }
+      return `
+        <div class="order-item" style="display:flex;gap:10px;margin-bottom:10px;align-items:center;">
+          <img src="${cleanImgSrc}" alt="${item.name}" class="order-item-img"
+            style="width:50px;height:50px;object-fit:cover;border-radius:8px;"
+            onerror="this.src='../photos/${item.image}'" />
+          <div style="flex:1;min-width:0">
+            <div class="order-item-name" style="font-weight:600;font-size:0.9rem;">${item.name}</div>
+            <div class="order-item-qty" style="font-size:0.75rem;color:var(--text-light);">
+              ${item.brand || ''} · ${item.colorName || ''} · ×${item.qty}
+            </div>
+          </div>
+          <span class="order-item-price" style="font-weight:600;font-size:0.9rem;">${fmt(singlePrice * item.qty)}</span>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function validateDelivery() {
+    let valid = true;
+    const required = [
+      { id: 'c-prenom',  msg: 'Prénom requis' },
+      { id: 'c-nom',     msg: 'Nom requis' },
+      { id: 'c-email',   msg: 'Email requis' },
+      { id: 'c-phone',   msg: 'Téléphone requis' },
+      { id: 'c-adresse', msg: 'Adresse requise' },
+      { id: 'c-ville',   msg: 'Ville requise' },
+    ];
+    required.forEach(f => {
+      const el    = document.getElementById(f.id);
+      const errEl = document.getElementById("err-" + f.id);
+      if (!el?.value.trim()) {
+        if (errEl) { errEl.textContent = f.msg; errEl.classList.add("show"); }
+        el?.classList.add("error");
+        valid = false;
+      } else {
+        if (errEl) errEl.classList.remove("show");
+        el?.classList.remove("error");
+      }
+    });
+    return valid;
+  }
+
+  function validatePayment() {
+    const method = document.querySelector('input[name="payment"]:checked')?.value;
+
+    if (method === "visa" || method === "cib") {
+      const cardNum  = document.getElementById("card-num")?.value || document.getElementById("cib-num")?.value;
+      const cardName = document.getElementById("card-name")?.value;
+      if (!cardNum || cardNum.replace(/\s/g, "").length < 16) {
+        showToast("⚠ Numéro de carte invalide");
+        return false;
+      }
+      if (!cardName || cardName.trim().length < 3) {
+        showToast("⚠ Nom du titulaire requis");
+        return false;
+      }
+    }
+
+    if (method === "edahabia") {
+      const ccpNum = document.getElementById("ccp-num")?.value;
+      if (!ccpNum || ccpNum.trim().length < 11) {
+        showToast("⚠ Numéro CCP invalide (11 chiffres requis)");
+        return false;
+      }
+    }
+
+    return true;
+  }
+
+  function placeOrder() {
+    if (!validateDelivery()) {
+      showToast("⚠ Veuillez compléter les informations de livraison");
+      window.scrollTo({ top: 200, behavior: 'smooth' });
+      return;
+    }
+    if (!validatePayment()) return;
+
+    const cart = getCart();
+    if (cart.length === 0) {
+      showToast("⚠ Votre panier est vide");
+      return;
+    }
+
+    const orderNum = "BN-" + Date.now().toString().slice(-6);
+    document.getElementById("order-number-display").textContent = "#" + orderNum;
+
+    const orders = JSON.parse(localStorage.getItem("belnia_orders") || "[]");
+    orders.push({
+      id:       orderNum,
+      items:    getCart(),
+      date:     new Date().toISOString(),
+      total:    getCartTotal(),
+      currency: currentCurrency,
+      status:   "En préparation"
+    });
+    localStorage.setItem("belnia_orders", JSON.stringify(orders));
+
+    saveCart([]);
+    updateCartBadge();
+    document.getElementById("success-modal").classList.add("show");
+  }
+
+  
+  const paysToPhone = {
+    "DZ": "+213", "FR": "+33",  "MA": "+212", "TN": "+216",
+    "BE": "+32",  "CH": "+41",  "CA": "+1",   "US": "+1",
+    "GB": "+44",  "DE": "+49",  "ES": "+34",  "IT": "+39",
+    "NL": "+31",  "PT": "+351", "AE": "+971", "SA": "+966",
+    "EG": "+20",  "SN": "+221", "CI": "+225", "CM": "+237",
+    "TR": "+90",  "BR": "+55",  "MX": "+52",  "AU": "+61",
+    "JP": "+81"
+  };
+
+  document.getElementById("c-phone-select").addEventListener("change", function () {
+    const indicatif = paysToPhone[this.value];
+    document.getElementById("c-phone-country").value = indicatif || "";
+  });
+
+  document.getElementById("c-pays").addEventListener("change", function () {
+    const indicatif = paysToPhone[this.value];
+    if (indicatif) {
+      document.getElementById("c-phone-country").value = indicatif;
+      document.getElementById("c-phone-select").value = this.value;
+    }
+  });
+
+
+ window.addEventListener("load", function() {
+  updateSummary();
+  const session = getSession();
+  if (session) {
+    document.getElementById("c-prenom").value = session.prenom || "";
+    document.getElementById("c-nom").value = session.nom || "";
+    document.getElementById("c-email").value = session.email || "";
+  }
+});
+
+</script>
+</body>
+</html>

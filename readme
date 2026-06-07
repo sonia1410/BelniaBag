@@ -1,0 +1,112 @@
+============================================================
+   BELNIA BAG — Site E-Commerce de Maroquinerie de Luxe
+============================================================
+
+DESCRIPTION DU PROJET
+----------------------
+Belnia Bag est un site e-commerce dédié à la vente de sacs
+de luxe authentiques issus des plus grandes maisons du monde :
+Chanel, Louis Vuitton, Dior, Gucci, Hermès et Saint Laurent.
+
+Le site propose une expérience utilisateur haut de gamme,
+avec un design minimaliste élégant en violet clair et blanc,
+animé de micro-interactions et d'effets visuels modernes.
+
+THÈME & DESIGN
+--------------
+- Palette : Violet très clair (#f0ebff), Blanc, Violet profond (#7c4dcc), Or (#c9a84c)
+- Typographie : Cormorant Garamond (titres), Jost (corps)
+- Design : Minimaliste luxueux, responsive, curseur personnalisé
+- Effets : Scroll Reveal, animations hover, sidebar dynamiques
+
+STRUCTURE DES FICHIERS
+-----------------------
+belnia_bag/
+├── index.html                   ← Page d'accueil
+├── content/
+│   ├── produits.html            ← Boutique / catalogue produits
+│   ├── inscription.html         ← Page d'inscription
+│   ├── connexion.html           ← Page de connexion
+│   └── commande.html            ← Page de commande / paiement
+├── style/
+│   └── main.css                 ← Feuille de style principale
+├── javascript/
+│   ├── boutique.js              ← Données produits (16 sacs), devises, panier
+│   └── auth.js                  ← Authentification, favoris, panier, helpers
+├── images/                      ← (Dossier pour images locales)
+└── readme.txt                   ← Ce fichier
+
+FONCTIONNALITÉS
+---------------
+✅ Page d'accueil avec hero, filtres par marque, produits vedettes
+✅ Page boutique avec filtres avancés (marque, catégorie, prix, recherche)
+✅ Affichage dynamique des produits via tableau JavaScript (boutique.js)
+✅ Filtrage côté client — AUCUNE page HTML par catégorie
+✅ Barre de favoris (sidebar) avec badge compteur
+✅ Panier (sidebar) avec gestion des quantités
+✅ Sélection de devise : Euro (€), Dinar Algérien (DA), Dollar ($)
+✅ Authentification simulée avec localStorage
+✅ Validation des formulaires par expressions régulières (RegEx)
+   - Email : format valide
+   - Mot de passe : min 8 chars, 1 majuscule, 1 chiffre
+   - Nom/Prénom : 2–50 lettres
+   - Téléphone : format algérien/international
+✅ Messages d'erreur et de succès sur les formulaires
+✅ Page commande avec choix livraison et modes de paiement :
+   - Carte Visa / Mastercard
+   - Carte Edahabia (Algérie Poste)
+   - Carte CIB / Interbancaire
+   - PayPal
+✅ Barre de navigation sur toutes les pages
+✅ Design responsive (mobile, tablette, desktop)
+✅ Balises sémantiques HTML5 (<header>, <nav>, <main>, <section>, <article>, <footer>)
+✅ Curseur personnalisé et animations Scroll Reveal
+✅ Fichiers HTML, CSS et JS séparés (externes)
+
+PRODUITS (16 SACS)
+------------------
+• Chanel    : Vanity Case Mini, Classic Flap Mini, 19 Bag
+• Louis Vuitton : Neverfull MM, Alma BB, Capucines Mini
+• Dior      : Saddle Bag, Lady Dior Mini, Caro Small
+• Gucci     : Ophidia Mini, Marmont Mini, GG Supreme Tote
+• Hermès    : Kelly 25, Birkin 30
+• Saint Laurent : Sunset Medium, Envelope WOC
+• Jacquemus : Chiquito, Bambino, Grand Chiquito
+
+COMPTE DÉMO
+-----------
+Email    : admin@belniabag.com
+Password : Admin123
+
+INSTRUCTIONS D'UTILISATION
+---------------------------
+1. Ouvrir index.html dans un navigateur
+2. Explorer la boutique via le menu de navigation
+3. Filtrer les produits par marque ou catégorie
+4. Ajouter des produits au panier ou aux favoris
+5. Créer un compte ou se connecter avec le compte démo
+6. Passer commande depuis le panier
+7. Changer la devise (EUR / DA / USD) depuis la barre de navigation
+
+MEMBRES DU GROUPE
+-----------------
+MEZIANI Sonia
+
+TECHNOLOGIES UTILISÉES
+-----------------------
+- HTML5 (balises sémantiques)
+- CSS3 (Grid, Flexbox, Variables CSS, Animations)
+- JavaScript ES6+ (DOM, LocalStorage, RegEx)
+- Google Fonts (Cormorant Garamond, Jost)
+- Font Awesome 6.5 (icônes)
+- Hébergement recommandé : GitHub Pages / Netlify
+
+NOTE TECHNIQUE
+--------------
+Les produits sont stockés dans un tableau JavaScript dans boutique.js.
+Aucune page HTML n'est créée par catégorie — tout le filtrage est
+effectué côté client en JavaScript, conformément aux consignes.
+La session utilisateur est simulée via localStorage (sans backend).
+
+© 2025 Belnia Bag — Projet académique E-Commerce
+============================================================

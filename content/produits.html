@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Boutique — Belnia Bag</title>
+  <link rel="stylesheet" href="../style/main.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    .page-hero {
+      background: linear-gradient(135deg, var(--violet-pale) 0%, var(--violet-light) 100%);
+      padding: 4rem 2rem 3rem;
+      text-align: center;
+      border-bottom: var(--border);
+    }
+    .page-hero h1 { margin-bottom: 0.5rem; }
+    .page-hero p { color: var(--text-light); font-size: 0.95rem; }
+
+    .boutique-layout {
+      max-width: 1400px; margin: 0 auto; padding: 3rem 2rem;
+      display: grid; grid-template-columns: 240px 1fr; gap: 2.5rem;
+    }
+
+    .filters-sidebar {
+      height: fit-content; position: sticky; top: 90px;
+    }
+
+    .filter-group { margin-bottom: 2rem; }
+    .filter-group-title {
+      font-family: var(--font-title); font-size: 1rem; font-weight: 700;
+      color: var(--text-dark); margin-bottom: 0.9rem;
+      padding-bottom: 0.5rem; border-bottom: var(--border);
+    }
+
+    .filter-check {
+      display: flex; align-items: center; gap: 10px;
+      margin-bottom: 0.6rem; font-size: 0.85rem; color: var(--text-mid);
+    }
+
+    .filter-check input[type="checkbox"] { accent-color: var(--violet-deep); width: 15px; height: 15px; }
+    .filter-check:hover { color: var(--violet-deep); }
+
+    .price-range { width: 100%; accent-color: var(--violet-deep); }
+
+    .price-display { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--text-light); margin-top: 6px; }
+
+    .products-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;
+    }
+
+    .products-count { font-size: 0.85rem; color: var(--text-light); }
+
+    .sort-select {
+      padding: 8px 14px; border-radius: var(--radius-sm);
+      border: var(--border); font-family: var(--font-body);
+      font-size: 0.85rem; color: var(--text-mid);
+      background: white; outline: none;
+    }
+
+    .sort-select:focus { border-color: var(--violet-deep); }
+
+    .search-bar {
+      display: flex; gap: 0.5rem; margin-bottom: 1.5rem;
+    }
+
+    .search-input {
+      flex: 1; padding: 11px 16px;
+      border: var(--border); border-radius: var(--radius-sm);
+      font-family: var(--font-body); font-size: 0.88rem;
+      color: var(--text-dark); outline: none; transition: var(--transition);
+      background: white;
+    }
+
+    .search-input:focus { border-color: var(--violet-deep); box-shadow: 0 0 0 3px rgba(124,77,204,0.1); }
+
+    .no-results {
+      text-align: center; padding: 4rem 1rem;
+      color: var(--text-light); grid-column: 1/-1;
+    }
+
+    .no-results span { font-size: 3rem; display: block; margin-bottom: 1rem; }
+
+    @media (max-width: 900px) {
+      .boutique-layout { grid-template-columns: 1fr; }
+      .filters-sidebar { position: static; display: none; }
+      .filters-sidebar.open { display: block; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="custom-cursor"></div>
+<div class="overlay-bg"></div>
+
+<header>
+  <nav>
+    <a href="../index.html" class="nav-logo">Belnia <span>Bag</span></a>
+    <ul class="nav-links">
+      <li><a href="../index.html">Accueil</a></li>
+      <li><a href="produits.html" class="active">Boutique</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="currency-selector">
+        <button class="currency-btn">🇪🇺 EUR <span style="font-size:0.7rem">▼</span></button>
+        <div class="currency-dropdown">
+          <div class="currency-option selected" data-currency="EUR">🇪🇺 Euro (€)</div>
+          <div class="currency-option" data-currency="DZD">🇩🇿 Dinar (DA)</div>
+          <div class="currency-option" data-currency="USD">🇺🇸 Dollar ($)</div>
+        </div>
+      </div>
+      <button class="nav-icon-btn" id="fav-toggle-btn" title="Favoris">
+        <i class="fa-regular fa-heart"></i>
+        <span class="badge fav-badge"></span>
+      </button>
+      <button class="nav-icon-btn" id="cart-toggle-btn" title="Panier">
+        <i class="fa-solid fa-bag-shopping"></i>
+        <span class="badge cart-badge"></span>
+      </button>
+      <a href="connexion.html" class="nav-icon-btn user-nav-btn" title="Mon compte">
+        <i class="fa-regular fa-user"></i>
+      </a>
+      <button class="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+</header>
+
+<aside class="favorites-sidebar" id="favorites-sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-title"><i class="fa-solid fa-heart" style="color:#e91e8c;font-size:1rem"></i> Mes Favoris</div>
+    <button class="sidebar-close" id="fav-close"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <div class="sidebar-content" id="fav-list">
+    <div class="sidebar-empty"><span>♡</span>Aucun favori pour l'instant</div>
+  </div>
+</aside>
+
+<aside class="cart-sidebar" id="cart-sidebar">
+  <div class="sidebar-header">
+  <div class="sidebar-title">
+    <i class="fa-solid fa-bag-shopping" style="color:var(--violet-deep);font-size:1rem"></i> Mon Panier
+  </div>
+  <div style="display:flex;gap:8px;align-items:center;">
+    <button onclick="clearCartProduits()" class="cart-vider-btn">Vider</button>
+    <button class="sidebar-close" id="cart-close"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+</div>
+  <div class="sidebar-content" id="cart-list">
+    <div class="sidebar-empty"><span>🛍</span>Votre panier est vide</div>
+  </div>
+  <div class="cart-footer" id="cart-footer" style="display:none">
+    <div class="cart-total">
+      <span class="cart-total-label">Total</span>
+      <span class="cart-total-price" id="cart-total-display">—</span>
+    </div>
+    <a href="commande.html" class="cart-checkout-btn" style="display:block;text-align:center;text-decoration:none;line-height:1">
+      Commander <i class="fa-solid fa-arrow-right"></i>
+    </a>
+  </div>
+</aside>
+
+<main>
+  <div class="page-hero">
+    <span class="section-badge">✦ Notre sélection</span>
+    <h1>La Boutique</h1>
+    <p>16 modèles exclusifs issus des plus grandes maisons de luxe</p>
+  </div>
+
+  <div class="boutique-layout">
+    <aside class="filters-sidebar" id="filters-sidebar">
+      <div class="filter-group">
+        <div class="filter-group-title">Marque</div>
+        <label class="filter-check"><input type="checkbox" value="Chanel" class="brand-filter" checked> Chanel</label>
+        <label class="filter-check"><input type="checkbox" value="Louis Vuitton" class="brand-filter" checked> Louis Vuitton</label>
+        <label class="filter-check"><input type="checkbox" value="Dior" class="brand-filter" checked> Dior</label>
+        <label class="filter-check"><input type="checkbox" value="Gucci" class="brand-filter" checked> Gucci</label>
+        <label class="filter-check"><input type="checkbox" value="Hermès" class="brand-filter" checked> Hermès</label>
+      <label class="filter-check"><input type="checkbox" value="Saint Laurent" class="brand-filter" checked> Saint Laurent</label>
+      <label class="filter-check"><input type="checkbox" value="Jacquemus" class="brand-filter" checked> Jacquemus</label>
+      </div>
+      <div class="filter-group">
+        <div class="filter-group-title">Catégorie</div>
+        <label class="filter-check"><input type="checkbox" value="Luxe" class="cat-filter" checked> Luxe</label>
+        <label class="filter-check"><input type="checkbox" value="Casual" class="cat-filter" checked> Casual</label>
+        <label class="filter-check"><input type="checkbox" value="Voyage" class="cat-filter" checked> Voyage</label>
+      </div>
+      <div class="filter-group">
+        <div class="filter-group-title">Prix max (EUR)</div>
+        <input type="range" class="price-range" min="1000" max="15000" value="15000" step="500" id="price-range" />
+        <div class="price-display"><span>0 €</span><span id="price-max-label">15 000 €</span></div>
+      </div>
+      <button class="btn-primary" style="width:100%;justify-content:center" onclick="applyFilters()">
+        <i class="fa-solid fa-filter"></i> Appliquer
+      </button>
+    </aside>
+
+    <div>
+      <div class="search-bar">
+        <input type="text" class="search-input" id="search-input" placeholder="Rechercher un modèle, une marque…" />
+      </div>
+      <div class="products-header">
+        <span class="products-count" id="products-count">16 produits</span>
+        <select class="sort-select" id="sort-select" onchange="applyFilters()">
+          <option value="default">Trier par défaut</option>
+          <option value="price-asc">Prix croissant</option>
+          <option value="price-desc">Prix décroissant</option>
+          <option value="name">Nom A–Z</option>
+        </select>
+      </div>
+      <div class="products-grid" id="products-grid"></div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-bottom" style="max-width:1400px;margin:0 auto;padding:2rem">
+    <p>© 2025 Belnia Bag. Tous droits réservés.</p>
+    <div class="payment-icons">
+      <span class="payment-icon">VISA</span>
+      <span class="payment-icon">PayPal</span>
+      <span class="payment-icon">Edahabia</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast-container"></div>
+
+<script src="../javascript/boutique.js"></script>
+<script src="../javascript/auth.js"></script>
+<script>
+  function applyFilters() {
+    const searchVal = document.getElementById("search-input").value.toLowerCase();
+    const selectedBrands = [...document.querySelectorAll(".brand-filter:checked")].map(i => i.value);
+    const selectedCats = [...document.querySelectorAll(".cat-filter:checked")].map(i => i.value);
+    const maxPrice = parseInt(document.getElementById("price-range").value);
+    const sortVal = document.getElementById("sort-select").value;
+
+    let filtered = PRODUCTS.filter(p => {
+      const matchBrand = selectedBrands.includes(p.brand);
+      const matchCat = selectedCats.includes(p.category);
+      const matchSearch = searchVal === "" || p.name.toLowerCase().includes(searchVal) || p.brand.toLowerCase().includes(searchVal);
+      const matchPrice = p.price.EUR <= maxPrice;
+      return matchBrand && matchCat && matchSearch && matchPrice;
+    });
+
+    if (sortVal === "price-asc") filtered.sort((a, b) => a.price.EUR - b.price.EUR);
+    else if (sortVal === "price-desc") filtered.sort((a, b) => b.price.EUR - a.price.EUR);
+    else if (sortVal === "name") filtered.sort((a, b) => a.name.localeCompare(b.name));
+
+    renderProductsGrid(filtered);
+  }
+
+  function renderProductsGrid(products) {
+    const grid = document.getElementById("products-grid");
+    const countEl = document.getElementById("products-count");
+    if (!grid) return;
+    if (countEl) countEl.textContent = `${products.length} produit${products.length !== 1 ? "s" : ""}`;
+    if (products.length === 0) {
+      grid.innerHTML = '<div class="no-results"><span>🔍</span>Aucun produit trouvé pour ces critères.</div>';
+      return;
+    }
+    grid.innerHTML = "";
+    products.forEach(p => {
+      const isFav = isFavorite(p.id);
+      const card = document.createElement("article");
+      card.className = "product-card reveal";
+      card.innerHTML = `
+        <div class="product-img-wrap">
+          <img src="${BASE_PATH + p.image}" alt="${p.name}" loading="lazy" onclick="openZoom(this.src)" style="cursor:pointer !important;">
+          <span class="product-badge-tag">${p.badge}</span>
+          <div class="product-actions-overlay">
+          <button class="product-action-btn ${isFav ? 'favorited' : ''}" onclick="handleFav(${p.id}, this)" title="Favoris">
+  <i class="fa-${isFav ? 'solid' : 'regular'} fa-heart"></i>
+</button>
+<button class="product-action-btn" onclick="openDetails(${p.id})" title="Voir détails">
+  <i class="fa-regular fa-eye"></i>
+</button>
+          </div>
+        </div>
+        <div class="product-info">
+          <div class="product-brand">${p.brand}</div>
+          <h3 class="product-name">${p.name}</h3>
+          <p class="product-desc">${p.description}</p>
+          <div class="product-colors">
+            ${p.colors.map((c, ci) => `<span class="color-dot ${ci===0?'selected':''}" 
+            style="background:${c}"
+             title="${p.colorNames[ci]}"
+              data-ci="${ci}" onclick="selectColor(this, ${p.id})"></span>`).join("")}
+          </div>
+           <div class="product-sizes" style="display:flex;gap:6px;margin-bottom:1rem">
+           ${(p.sizes || ['S','M','L']).map(s => `
+           <button class="size-btn"  onclick="selectSize(this)" 
+           style="padding:4px 10px;border:1.5px solid var(--violet-mid);
+           border-radius:6px;font-size:0.78rem;font-weight:600;
+           color:var(--text-mid); background: transparent;"
+           cursor: pointer !important;>${s}
+           </button>
+           `).join("")}
+          </div>
+          <div class="product-footer">
+            <span class="product-price">${formatPrice(p.price)}</span>
+            <button class="add-cart-btn" onclick="handleCart(${p.id})">
+              <i class="fa-solid fa-plus"></i> Ajouter
+            </button>
+          </div>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+    initScrollReveal();
+    initCursor();
+  }
+
+  function handleFav(id, btn) {
+    const added = toggleFavorite(id);
+    btn.className = `product-action-btn ${added ? 'favorited' : ''}`;
+    btn.innerHTML = `<i class="fa-${added ? 'solid' : 'regular'} fa-heart"></i>`;
+    renderFavoritesSidebar();
+  }
+
+  function handleCart(id) {
+  const p = PRODUCTS.find(x => x.id === id);
+  if (p) {
+    const card = document.querySelector(`[onclick="handleCart(${id})"]`)?.closest(".product-card");
+    const activeSize = card?.querySelector(".size-btn.active");
+    const selectedSize = activeSize?.textContent?.trim() || 'Non choisie';
+    const selectedColorDot = card?.querySelector(".color-dot.selected");
+    const ci = selectedColorDot ? parseInt(selectedColorDot.dataset.ci) : 0;
+    addToCart(p, ci, selectedSize);
+  }
+  renderCartSidebar();
+}
+  
+
+  function renderFavoritesSidebar() {
+    const favList = document.getElementById("fav-list");
+    if (!favList) return;
+    const favIds = getFavorites();
+    if (favIds.length === 0) {
+      favList.innerHTML = '<div class="sidebar-empty"><span>♡</span>Aucun favori</div>';
+      return;
+    }
+    const favProducts = PRODUCTS.filter(p => favIds.includes(p.id));
+    favList.innerHTML = favProducts.map(p => `
+      <div class="fav-item">
+        <img src="${BASE_PATH + p.image}" alt="${p.name}" class="fav-item-img" />
+        <div class="fav-item-info">
+          <div class="fav-item-brand">${p.brand}</div>
+          <div class="fav-item-name">${p.name}</div>
+          <div class="fav-item-price">${formatPrice(p.price)}</div>
+        </div>
+        <button class="fav-item-remove" onclick="handleFavRemove(${p.id})"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+    `).join("");
+  }
+
+  function handleFavRemove(id) {
+    toggleFavorite(id);
+    renderFavoritesSidebar();
+    applyFilters();
+  }
+
+  function renderCartSidebar() {
+    const cartList = document.getElementById("cart-list");
+    const cartFooter = document.getElementById("cart-footer");
+    const totalDisplay = document.getElementById("cart-total-display");
+    if (!cartList) return;
+    const cart = getCart();
+    if (cart.length === 0) {
+      cartList.innerHTML = '<div class="sidebar-empty"><span>🛍</span>Votre panier est vide</div>';
+      if (cartFooter) cartFooter.style.display = "none";
+      return;
+    }
+    if (cartFooter) cartFooter.style.display = "block";
+    const total = getCartTotal();
+    const cur = CURRENCIES[currentCurrency];
+    if (totalDisplay) totalDisplay.textContent = currentCurrency === "EUR" ? `€${total.toLocaleString("fr-FR")}` : currentCurrency === "USD" ? `$${total.toLocaleString()}` : `${total.toLocaleString()} ${cur.symbol}`;
+    cartList.innerHTML = cart.map(item => `
+      <div class="cart-item">
+        <img src="${BASE_PATH + item.image}" alt="${item.name}" class="cart-item-img" />
+        <div class="cart-item-info">
+          <div class="cart-item-brand">${item.brand}</div>
+          <div class="cart-item-name">${item.name}</div>
+<div style="font-size:0.75rem;color:var(--text-light);">
+  🎨 ${item.colorName} · 📐 ${item.selectedSize || 'Non choisie'}
+</div>
+          <div class="cart-item-price">${formatPrice(item.price)}</div>
+          <div class="cart-qty">
+           <button class="qty-btn" onclick="changeQty(${item.id},${item.colorIndex},-1)">−</button>
+           <span class="qty-num">${item.qty}</span>
+           <button class="qty-btn" onclick="changeQty(${item.id},${item.colorIndex},1)">+</button>
+           <button class="cart-delete-btn" onclick="removeFromCart(${item.id},${item.colorIndex});renderCartSidebar();updateCartBadge();">🗑️</button>
+</div>
+</div>
+</div>
+
+    `).join("");
+  }
+
+  function changeQty(id, ci, delta) {
+    updateCartQty(id, ci, delta);
+    renderCartSidebar();
+    updateCartBadge();
+  }
+
+  document.getElementById("price-range")?.addEventListener("input", function() {
+    document.getElementById("price-max-label").textContent = parseInt(this.value).toLocaleString("fr-FR") + " €";
+    applyFilters();
+  });
+
+  document.getElementById("search-input")?.addEventListener("input", applyFilters);
+  document.getElementById("fav-toggle-btn")?.addEventListener("click", () => {
+    document.getElementById("favorites-sidebar").classList.add("open");
+    document.querySelector(".overlay-bg").classList.add("visible");
+    renderFavoritesSidebar();
+  });
+  document.getElementById("fav-close")?.addEventListener("click", () => {
+    document.getElementById("favorites-sidebar").classList.remove("open");
+    document.querySelector(".overlay-bg").classList.remove("visible");
+  });
+  document.getElementById("cart-toggle-btn")?.addEventListener("click", () => {
+    document.getElementById("cart-sidebar").classList.add("open");
+    document.querySelector(".overlay-bg").classList.add("visible");
+    renderCartSidebar();
+  });
+  document.getElementById("cart-close")?.addEventListener("click", () => {
+    document.getElementById("cart-sidebar").classList.remove("open");
+    document.querySelector(".overlay-bg").classList.remove("visible");
+  });
+
+  const urlParams = new URLSearchParams(window.location.search);
+  const catParam = urlParams.get("cat");
+  if (catParam) {
+    document.querySelectorAll(".cat-filter").forEach(c => { c.checked = c.value === catParam; });
+  }
+  function selectColor(dot, pid) {
+  const parent = dot.closest(".product-colors");
+  parent.querySelectorAll(".color-dot").forEach(d => d.classList.remove("selected"));
+  dot.classList.add("selected");
+  
+  const ci = parseInt(dot.dataset.ci);
+  const product = PRODUCTS.find(p => p.id === pid);
+  if (product && product.colorImages) {
+    const card = dot.closest(".product-card");
+    const img = card.querySelector(".product-img-wrap img");
+    img.src = BASE_PATH + product.colorImages[ci];
+  }
+}
+
+function selectSize(btn) {
+  const parent =btn.closest(".product-sizes");
+  parent.querySelectorAll(".size-btn").forEach(b => {
+    b.style.background = "transparent";
+    b.style.color = "var(--text-mid)";
+    b.style.borderColor = "var(--violet-mid)";
+  });
+  
+  btn.style.background = "var(--violet-deep)";
+  btn.style.color = "white";
+  btn.style.borderColor = "var(--violet-deep)";
+  btn.classList.add("active");
+}
+function openZoom(src) {
+  const modal = document.getElementById("zoom-modal");
+  document.getElementById("zoom-img").src = src;
+  modal.style.display = "flex";
+}
+
+function closeZoom() {
+  document.getElementById("zoom-modal").style.display = "none";
+}
+ function openDetails(id) {
+  const p = PRODUCTS.find(x => x.id === id);
+  if (!p) return;
+  document.getElementById("details-content").innerHTML = `
+    <img src="${currentImg}" style="width:100%;border-radius:12px;margin-bottom:1rem;object-fit:contain;max-height:250px;">
+    <div style="color:var(--gold);font-size:0.75rem;font-weight:600;letter-spacing:0.1em;">${p.brand}</div>
+    <h2 style="font-family:var(--font-title);margin-bottom:0.5rem;">${p.name}</h2>
+    <p style="font-size:0.9rem;color:var(--text-mid);margin-bottom:1rem;">${p.description}</p>
+    <div style="margin-bottom:1rem;">
+      <strong>Couleurs :</strong><br>
+      <div style="display:flex;gap:6px;margin-top:6px;">
+        ${p.colors.map((c, ci) => `<span style="width:20px;height:20px;border-radius:50%;background:${c};border:2px solid white;box-shadow:0 0 0 1.5px var(--violet-mid);" title="${p.colorNames[ci]}"></span>`).join("")}
+      </div>
+    </div>
+    <div style="margin-bottom:1rem;">
+      <strong>Tailles :</strong> ${p.sizes ? p.sizes.join(", ") : "Non spécifié"}
+    </div>
+    <div style="font-family:var(--font-title);font-size:1.5rem;color:var(--violet-dark);font-weight:700;">${formatPrice(p.price)}</div>
+  `;
+
+}
+
+function openDetails(id) {
+  const p = PRODUCTS.find(x => x.id === id);
+  if (!p) return;
+  const card = document.querySelector('[onclick="openDetails(' + id + ')"]')?.closest(".product-card");
+  const currentImg = card?.querySelector(".product-img-wrap img")?.src || BASE_PATH + p.image;
+  const colors = p.colors.map((c, ci) => '<span style="width:20px;height:20px;border-radius:50%;background:' + c + ';border:2px solid white;display:inline-block;" title="' + p.colorNames[ci] + '"></span>').join("");
+  const sizes = p.sizes ? p.sizes.join(", ") : "Non spécifié";
+  document.getElementById("details-content").innerHTML = '<img src="' + currentImg + '" style="width:100%;border-radius:12px;margin-bottom:1rem;object-fit:contain;max-height:250px;"><div style="color:var(--gold);font-size:0.75rem;font-weight:600;">' + p.brand + '</div><h2 style="font-family:var(--font-title);">' + p.name + '</h2><p style="font-size:0.9rem;color:var(--text-mid);">' + p.description + '</p><div><strong>Couleurs :</strong><div style="display:flex;gap:6px;margin-top:6px;">' + colors + '</div></div><div style="margin:1rem 0;"><strong>Tailles :</strong> ' + sizes + '</div><div style="font-family:var(--font-title);font-size:1.5rem;color:#4a1a8a;font-weight:700;">' + formatPrice(p.price) + '</div>';
+  document.getElementById("details-modal").style.display = "flex";
+}
+
+function closeDetails() {
+  document.getElementById("details-modal").style.display = "none";
+}
+function clearCartProduits() {
+  saveCart([]);
+  updateCartBadge();
+  renderCartSidebar();
+}
+ applyFilters();
+ 
+</script>
+
+<div id="details-modal" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.7);align-items:center;justify-content:center;" onclick="closeDetails()">
+  <div id="details-card" style="background:white;border-radius:20px;padding:2rem;max-width:500px;width:90%;max-height:80vh;overflow-y:auto;" onclick="event.stopPropagation()">
+    <div id="details-content"></div>
+    <button onclick="closeDetails()" style="margin-top:1rem;width:100%;" class="btn-primary">Fermer</button>
+  </div>
+</div>
+
+<div id="zoom-modal" style="display:none;position:fixed;inset:0;z-index:9999;
+background:rgba(0,0,0,0.85);align-items:center;justify-content:center;"
+onclick="closeZoom()">
+  <img id="zoom-img" style="max-width:90%;max-height:90vh;border-radius:12px;
+  object-fit:contain;" />
+</div>
+</body>
+</html>

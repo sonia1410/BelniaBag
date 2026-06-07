@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Belnia Bag — Maroquinerie de Luxe</title>
+  <meta name="description" content="Découvrez notre collection exclusive de sacs de luxe : Chanel, Louis Vuitton, Dior, Gucci, Hermès, Saint Laurent." />
+  <link rel="stylesheet" href="style/main.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+<div id="custom-cursor"></div>
+<div class="overlay-bg"></div>
+<header>
+  <nav>
+    <a href="index.html" class="nav-logo">Belnia <span>Bag</span></a>
+
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Accueil</a></li>
+      <li><a href="content/produits.html">Boutique</a></li>
+      <li><a href="content/connexion.html">Connexion</a></li>
+      <li><a href="content/inscription.html">Inscription</a></li>
+      <li><a href="content/commande.html">commande</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <div class="currency-selector">
+        <button class="currency-btn">🇪🇺 EUR <span style="font-size:0.7rem">▼</span></button>
+        <div class="currency-dropdown">
+          <div class="currency-option selected" data-currency="EUR">🇪🇺 Euro (€)</div>
+          <div class="currency-option" data-currency="DZD">🇩🇿 Dinar (DA)</div>
+          <div class="currency-option" data-currency="USD">🇺🇸 Dollar ($)</div>
+        </div>
+      </div>
+
+      <button class="nav-icon-btn" id="fav-toggle-btn" title="Favoris">
+        <i class="fa-regular fa-heart"></i>
+        <span class="badge fav-badge"></span>
+      </button>
+
+      <button class="nav-icon-btn" id="cart-toggle-btn" title="Panier">
+        <i class="fa-solid fa-bag-shopping"></i>
+        <span class="badge cart-badge"></span>
+      </button>
+
+<div class="user-dropdown-wrap">
+  <a href="content/connexion.html" class="nav-icon-btn user-nav-btn" title="Mon compte">
+    <i class="fa-regular fa-user"></i>
+  </a>
+  <div class="user-dropdown" id="user-dropdown">
+    <div class="user-dropdown-name" id="user-name"></div>
+    <button class="user-dropdown-btn" onclick="logout()">
+      <i class="fa-solid fa-arrow-right-from-bracket"></i> Déconnexion
+    </button>
+  </div>
+</div>
+
+      <button class="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<aside class="favorites-sidebar" id="favorites-sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-title"><i class="fa-solid fa-heart" style="color:#e91e8c;font-size:1rem"></i> Mes Favoris</div>
+    <button class="sidebar-close" id="fav-close"><i class="fa-solid fa-xmark"></i></button>
+    <button onclick="clearFavorites()" class="cart-vider-btn">Vider</button>
+  </div>
+  <div class="sidebar-content" id="fav-list">
+    <div class="sidebar-empty"><span>♡</span>Aucun favori pour l'instant</div>
+  </div>
+</aside>
+
+<aside class="cart-sidebar" id="cart-sidebar">
+  <div class="sidebar-header">
+  <div class="sidebar-title">
+    <i class="fa-solid fa-bag-shopping" style="color:var(--violet-deep);font-size:1rem"></i> Mon Panier
+  </div>
+  <div style="display:flex;gap:8px;align-items:center;">
+    <button onclick="clearCart()" class="cart-vider-btn">Vider</button>
+    <button class="sidebar-close" id="cart-close"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+</div>
+  <div class="sidebar-content" id="cart-list">
+    <div class="sidebar-empty"><span>🛍</span>Votre panier est vide</div>
+  </div>
+  <div class="cart-footer" id="cart-footer" style="display:none">
+    <div class="cart-total">
+      <span class="cart-total-label">Total</span>
+      <span class="cart-total-price" id="cart-total-display">—</span>
+    </div>
+    <a href="content/commande.html" class="cart-checkout-btn" style="display:block;text-align:center;text-decoration:none;line-height:1">
+      Commander <i class="fa-solid fa-arrow-right"></i>
+    </a>
+  </div>
+</aside>
+
+<main>
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-text">
+        <div class="hero-badge">Collection 2026</div>
+        <h1>L'Art du Luxe<br />à Portée de Main</h1>
+        <p>Découvrez notre sélection exclusive des maisons les plus prestigieuses : Chanel, Dior, Hermès et bien plus encore.</p>
+        <div class="hero-cta">
+          <a href="content/produits.html" class="btn-primary">
+            <i class="fa-solid fa-sparkles"></i> Explorer la boutique
+          </a>
+          <a href="#featured" class="btn-secondary">
+            Nos coups de cœur
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <div class="stat-number">7</div>
+            <div class="stat-label">Maisons de luxe</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">10+</div>
+            <div class="stat-label">Modèles exclusifs</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">100%</div>
+            <div class="stat-label">Authenticité</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-image">
+        <div class="hero-image-wrapper">
+          <img src="./photos/MON_SAC.jpg" alt="Sac de luxe Belnia Bag" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="brands-strip" id="brands">
+    <div class="brands-track">
+      <span class="brand-name">Chanel</span>
+      <span class="brand-name">✦</span>
+      <span class="brand-name">Louis Vuitton</span>
+      <span class="brand-name">✦</span>
+      <span class="brand-name">Dior</span>
+      <span class="brand-name">✦</span>
+      <span class="brand-name">Gucci</span>
+      <span class="brand-name">✦</span>
+      <span class="brand-name">Hermès</span>
+      <span class="brand-name">✦</span>
+       <span class="brand-name">Saint Laurent</span>
+      <span class="brand-name">✦</span>
+      <span class="brand-name">Jacquemus</span>
+      <span class="brand-name">✦</span>
+    
+      <span class="brand-name">Chanel</span>
+      <span class="brand-name">✦</span>
+      <span class="brand-name">Louis Vuitton</span>
+      <span class="brand-name">✦</span>
+      <span class="brand-name">Dior</span>
+      <span class="brand-name">✦</span>
+      <span class="brand-name">Gucci</span>
+      <span class="brand-name">✦</span>
+      <span class="brand-name">Hermès</span>
+      <span class="brand-name">✦</span>
+      <span class="brand-name">Saint Laurent</span>
+      <span class="brand-name">✦</span>
+       <span class="brand-name">Jacquemus</span>
+      <span class="brand-name">✦</span>
+    </div>
+  </div>
+
+  <section class="products-section" id="featured">
+    <div class="section-header reveal">
+      <span class="section-badge">✦ Coups de cœur</span>
+      <h2>Pièces d'Exception</h2>
+      <p>Une sélection de nos modèles les plus recherchés, issus des plus grandes maisons du monde.</p>
+    </div>
+
+    <div class="filter-bar reveal">
+      <button class="filter-btn active" data-filter="all">Tout voir</button>
+      <button class="filter-btn" data-filter="Chanel">Chanel</button>
+      <button class="filter-btn" data-filter="Louis Vuitton">Louis Vuitton</button>
+      <button class="filter-btn" data-filter="Dior">Dior</button>
+      <button class="filter-btn" data-filter="Gucci">Gucci</button>
+      <button class="filter-btn" data-filter="Hermès">Hermès</button>
+      <button class="filter-btn" data-filter="Saint Laurent">Saint Laurent</button>
+      <button class="filter-btn" data-filter="Jacquemus">Jacquemus</button>
+    </div>
+
+    <div class="products-grid" id="products-grid" style="max-width:1400px;margin:0 auto;"></div>
+
+    <div style="text-align:center;margin-top:2.5rem;">
+      <a href="content/produits.html" class="btn-secondary">
+        Voir tous les produits <i class="fa-solid fa-arrow-right"></i>
+      </a>
+    </div>
+  </section>
+
+  <section class="testimonials" id="testimonials">
+    <div class="section-header reveal">
+      <span class="section-badge">✦ Ils nous font confiance</span>
+      <h2>Avis de nos Clientes</h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal">
+        <span class="quote-icon">"</span>
+        <p class="testimonial-text">Mon Kelly Hermès est arrivé dans un emballage parfait. La qualité est irréprochable, exactement comme décrit. Je recommande vivement !</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">SA</div>
+          <div>
+            <div class="author-name">Sarah A.</div>
+            <div class="author-stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal">
+        <span class="quote-icon">"</span>
+        <p class="testimonial-text">Le site est magnifique et la sélection est excellente. J'ai trouvé mon Lady Dior noir en quelques clics. Service impeccable.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">LM</div>
+          <div>
+            <div class="author-name">Lina M.</div>
+            <div class="author-stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal">
+        <span class="quote-icon">"</span>
+        <p class="testimonial-text">J'adore pouvoir payer en dinars algériens ! Le sac Chanel est sublime, authentique et la livraison très rapide. Merci Belnia Bag.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">YB</div>
+          <div>
+            <div class="author-name">Yasmine B.</div>
+            <div class="author-stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="newsletter">
+    <div class="section-header reveal" style="margin-bottom:0">
+      <span class="section-badge" style="color:rgba(255,255,255,0.6)">✦ Restez informée</span>
+      <h2>La Newsletter de l'Excellence</h2>
+      <p>Recevez nos nouvelles collections, offres exclusives et invitations privées.</p>
+      <div class="newsletter-form" style="margin-top:2rem">
+        <input type="email" placeholder="Votre adresse email..." id="newsletter-email" />
+        <button onclick="subscribeNewsletter()">S'abonner</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <h3>Belnia <span>Bag</span></h3>
+      <p>Votre destination exclusive pour les sacs de luxe authentiques des plus grandes maisons de couture du monde.</p>
+      <div class="footer-social">
+        <a href="#" class="social-btn"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" class="social-btn"><i class="fab fa-pinterest-p"></i></a>
+        <a href="#" class="social-btn"><i class="fab fa-tiktok"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Boutique</h4>
+      <ul>
+        <li><a href="content/produits.html">Tous les sacs</a></li>
+        <li><a href="content/produits.html?cat=Luxe">Collection Luxe</a></li>
+        <li><a href="content/produits.html?cat=Casual">Collection Casual</a></li>
+        <li><a href="content/produits.html?cat=Voyage">Collection Voyage</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Compte</h4>
+      <ul>
+        <li><a href="content/connexion.html">Se connecter</a></li>
+        <li><a href="content/inscription.html">S'inscrire</a></li>
+        <li><a href="content/commande.html">Mes commandes</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Aide</h4>
+      <ul>
+        <li><a href="#">Livraison</a></li>
+        <li><a href="#">Retours</a></li>
+        <li><a href="#">Authenticité</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Belnia Bag. Tous droits réservés.</p>
+    <div class="payment-icons">
+      <span class="payment-icon">VISA</span>
+      <span class="payment-icon">PayPal</span>
+      <span class="payment-icon">Edahabia</span>
+      <span class="payment-icon">CIB</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast-container"></div>
+
+<script src="javascript/boutique.js"></script>
+<script src="javascript/auth.js"></script>
+<script>
+  function renderProducts(filterBrand = "all") {
+    const grid = document.getElementById("products-grid");
+    if (!grid) return;
+    grid.innerHTML = "";
+    const filtered = PRODUCTS.filter(p => {
+      if (filterBrand === "all") return p.featured;
+      return p.brand === filterBrand;
+    }).slice(0, 8);
+
+    filtered.forEach((p, i) => {
+      const favs = getFavorites();
+      const isFav = favs.includes(p.id);
+      const card = document.createElement("article");
+      card.className = "product-card reveal";
+      card.innerHTML = `
+        <div class="product-img-wrap">
+          <img src="${BASE_PATH + p.image}" alt="${p.name}" loading="lazy" />
+          <span class="product-badge-tag">${p.badge}</span>
+          <div class="product-actions-overlay">
+            <button class="product-action-btn ${isFav ? 'favorited' : ''}" onclick="handleFav(${p.id}, this)" title="Ajouter aux favoris">
+              <i class="fa-${isFav ? 'solid' : 'regular'} fa-heart"></i>
+            </button>
+            <a href="content/produits.html" class="product-action-btn" title="Voir détails">
+              <i class="fa-regular fa-eye"></i>
+            </a>
+          </div>
+        </div>
+        <div class="product-info">
+          <div class="product-brand">${p.brand}</div>
+          <h3 class="product-name">${p.name}</h3>
+          <p class="product-desc">${p.description.slice(0, 80)}…</p>
+          <div class="product-colors">
+            ${p.colors.map((c, ci) => `<span class="color-dot ${ci === 0 ? 'selected' : ''}" style="background:${c}" title="${p.colorNames[ci]}" data-ci="${ci}" onclick="selectColor(this, ${p.id})"></span>`).join("")}
+          </div>
+          <div class="product-footer">
+            <span class="product-price">${formatPrice(p.price)}</span>
+            <button class="add-cart-btn" onclick="handleAddCart(${p.id})">
+              <i class="fa-solid fa-plus"></i> Ajouter
+            </button>
+          </div>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+    initScrollReveal();
+    initCursor();
+  }
+
+  function handleFav(id, btn) {
+    const added = toggleFavorite(id);
+    btn.className = `product-action-btn ${added ? 'favorited' : ''}`;
+    btn.innerHTML = `<i class="fa-${added ? 'solid' : 'regular'} fa-heart"></i>`;
+    renderFavorites();
+  }
+
+  function handleAddCart(id) {
+    const p = PRODUCTS.find(x => x.id === id);
+    if (p) addToCart(p, 0);
+    renderCart();
+  }
+
+  function selectColor(dot, pid) {
+    const parent = dot.closest(".product-colors");
+    parent.querySelectorAll(".color-dot").forEach(d => d.classList.remove("selected"));
+    dot.classList.add("selected");
+  }
+
+  document.querySelectorAll(".filter-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderProducts(btn.dataset.filter);
+    });
+  });
+
+  document.getElementById("fav-toggle-btn")?.addEventListener("click", () => {
+    document.getElementById("favorites-sidebar").classList.add("open");
+    document.querySelector(".overlay-bg").classList.add("visible");
+    renderFavorites();
+  });
+  document.getElementById("fav-close")?.addEventListener("click", () => {
+    document.getElementById("favorites-sidebar").classList.remove("open");
+    document.querySelector(".overlay-bg").classList.remove("visible");
+  });
+  document.getElementById("cart-toggle-btn")?.addEventListener("click", () => {
+    document.getElementById("cart-sidebar").classList.add("open");
+    document.querySelector(".overlay-bg").classList.add("visible");
+    renderCart();
+  });
+  document.getElementById("cart-close")?.addEventListener("click", () => {
+    document.getElementById("cart-sidebar").classList.remove("open");
+    document.querySelector(".overlay-bg").classList.remove("visible");
+  });
+
+  function renderFavorites() {
+    const favList = document.getElementById("fav-list");
+    if (!favList) return;
+    const favIds = getFavorites();
+    if (favIds.length === 0) {
+      favList.innerHTML = '<div class="sidebar-empty"><span>♡</span>Aucun favori pour l\'instant</div>';
+      return;
+    }
+    const favProducts = PRODUCTS.filter(p => favIds.includes(p.id));
+    favList.innerHTML = favProducts.map(p => `
+      <div class="fav-item">
+        <img src="${p.image}" alt="${p.name}" class="fav-item-img" />
+        <div class="fav-item-info">
+          <div class="fav-item-brand">${p.brand}</div>
+          <div class="fav-item-name">${p.name}</div>
+          <div class="fav-item-price">${formatPrice(p.price)}</div>
+        </div>
+        <button class="fav-item-remove" onclick="removeFav(${p.id})"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+    `).join("");
+  }
+
+  function removeFav(id) {
+    toggleFavorite(id);
+    renderFavorites();
+    renderProducts(document.querySelector(".filter-btn.active")?.dataset.filter || "all");
+  }
+
+  function renderCart() {
+    const cartList = document.getElementById("cart-list");
+    const cartFooter = document.getElementById("cart-footer");
+    const totalDisplay = document.getElementById("cart-total-display");
+    if (!cartList) return;
+    const cart = getCart();
+    if (cart.length === 0) {
+      cartList.innerHTML = '<div class="sidebar-empty"><span>🛍</span>Votre panier est vide</div>';
+      if (cartFooter) cartFooter.style.display = "none";
+      return;
+    }
+    if (cartFooter) cartFooter.style.display = "block";
+    const cur = CURRENCIES[currentCurrency];
+    const total = getCartTotal();
+    if (totalDisplay) totalDisplay.textContent = currentCurrency === "EUR" ? `€${total.toLocaleString("fr-FR")}` : currentCurrency === "USD" ? `$${total.toLocaleString("en-US")}` : `${total.toLocaleString("fr-DZ")} ${cur.symbol}`;
+    cartList.innerHTML = cart.map(item => `
+      <div class="cart-item">
+        <img src="${BASE_PATH + item.image}" alt="${item.name}" class="cart-item-img" />
+        <div class="cart-item-info">
+          <div class="cart-item-brand">${item.brand}</div>
+          <div class="cart-item-name">${item.name}</div>
+<div style="font-size:0.75rem;color:var(--text-light);">
+  🎨 ${item.colorName} · 📐 ${item.selectedSize || 'Non choisie'}
+</div>
+          <div class="cart-item-price">${formatPrice(item.price)}</div>
+      <div class="cart-qty">
+  <button class="qty-btn" onclick="changeQty(${item.id},${item.colorIndex},-1)">−</button>
+  <span class="qty-num">${item.qty}</span>
+  <button class="qty-btn" onclick="changeQty(${item.id},${item.colorIndex},1)">+</button>
+  <button class="cart-delete-btn" onclick="removeFromCart(${item.id},${item.colorIndex});renderCart();updateCartBadge();">🗑️</button>
+</div>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  function changeQty(id, colorIndex, delta) {
+    updateCartQty(id, colorIndex, delta);
+    renderCart();
+    updateCartBadge();
+  }
+
+  function subscribeNewsletter() {
+    const email = document.getElementById("newsletter-email")?.value;
+    if (!email || !REGEX.email.test(email)) {
+      showToast("⚠ Veuillez entrer un email valide");
+      return;
+    }
+    showToast("✓ Merci ! Vous êtes abonné(e) à notre newsletter");
+    document.getElementById("newsletter-email").value = "";
+  }
+  document.querySelector(".user-nav-btn")?.addEventListener("click", (e) => {
+  if (isLoggedIn()) {
+    e.preventDefault();
+    const session = getSession();
+    document.getElementById("user-name").textContent = session.prenom + " " + session.nom;
+    const dropdown = document.getElementById("user-dropdown");
+    dropdown.style.display = dropdown.style.display === "none" ? "block" : "none";
+  }
+});
+
+document.addEventListener("click", (e) => {
+  if (!e.target.closest(".user-dropdown-wrap")) {
+    const dropdown = document.getElementById("user-dropdown");
+    if (dropdown) dropdown.style.display = "none";
+  }
+});
+function clearCart() {
+  saveCart([]);
+  updateCartBadge();
+  renderCart();
+}
+function clearFavorites() {
+  saveFavorites([]);
+  updateFavBadge();
+  renderFavorites();
+}
+
+  renderProducts();
+</script>
+</body>
+</html>

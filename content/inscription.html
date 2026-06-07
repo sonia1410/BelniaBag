@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inscription — Belnia Bag</title>
+  <link rel="stylesheet" href="../style/main.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+<div id="custom-cursor"></div>
+
+<header>
+  <nav>
+    <a href="../index.html" class="nav-logo">Belnia <span>Bag</span></a>
+    <ul class="nav-links">
+      <li><a href="../index.html">Accueil</a></li>
+      <li><a href="produits.html">Boutique</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="connexion.html" class="btn-secondary" style="padding:9px 20px;font-size:0.82rem">Se connecter</a>
+    </div>
+  </nav>
+</header>
+
+<main class="form-page">
+  <div class="form-card">
+    <div class="form-logo">
+      <h1>Belnia <span style="-webkit-text-fill-color:var(--gold)">Bag</span></h1>
+      <span>Maroquinerie de luxe</span>
+    </div>
+
+    <h2 class="form-title">Créer un compte</h2>
+    <p class="form-subtitle">Rejoignez l'univers exclusif de Belnia Bag</p>
+
+    <div class="success-msg" id="success-msg">
+      <i class="fa-solid fa-circle-check"></i> Compte créé avec succès ! Redirection…
+    </div>
+
+    <div id="general-error" class="error-msg show" style="display:none;background:#fff5f5;border:1px solid #feb2b2;border-radius:8px;padding:10px 14px;font-size:0.82rem;color:#c53030;margin-bottom:1rem"></div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label" for="prenom">Prénom *</label>
+        <input type="text" class="form-input" id="prenom" placeholder="Votre prénom" autocomplete="given-name" />
+        <span class="error-msg" id="err-prenom"></span>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="nom">Nom *</label>
+        <input type="text" class="form-input" id="nom" placeholder="Votre nom" autocomplete="family-name" />
+        <span class="error-msg" id="err-nom"></span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="email">Email *</label>
+      <input type="email" class="form-input" id="email" placeholder="votre@email.com" autocomplete="email" />
+      <span class="error-msg" id="err-email"></span>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="phone">Téléphone (optionnel)</label>
+      <input type="tel" class="form-input" id="phone" placeholder="0612345678" autocomplete="tel" />
+      <span class="error-msg" id="err-phone"></span>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="password">Mot de passe *</label>
+      <div class="password-wrap">
+        <input type="password" class="form-input" id="password" placeholder="Min. 8 caractères, 1 majuscule, 1 chiffre" autocomplete="new-password" />
+        <button type="button" class="toggle-pass" onclick="togglePassword('password')">
+          <i class="fa-regular fa-eye" id="eye-password"></i>
+        </button>
+      </div>
+      <span class="error-msg" id="err-password"></span>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="confirm">Confirmer le mot de passe *</label>
+      <div class="password-wrap">
+        <input type="password" class="form-input" id="confirm" placeholder="Retapez votre mot de passe" autocomplete="new-password" />
+        <button type="button" class="toggle-pass" onclick="togglePassword('confirm')">
+          <i class="fa-regular fa-eye" id="eye-confirm"></i>
+        </button>
+      </div>
+      <span class="error-msg" id="err-confirm"></span>
+    </div>
+
+    <div style="margin-bottom:1rem">
+      <div style="display:flex;gap:4px;margin-bottom:4px">
+        <div class="strength-bar" id="sb1" style="height:3px;flex:1;border-radius:2px;background:var(--violet-light);transition:background 0.3s"></div>
+        <div class="strength-bar" id="sb2" style="height:3px;flex:1;border-radius:2px;background:var(--violet-light);transition:background 0.3s"></div>
+        <div class="strength-bar" id="sb3" style="height:3px;flex:1;border-radius:2px;background:var(--violet-light);transition:background 0.3s"></div>
+        <div class="strength-bar" id="sb4" style="height:3px;flex:1;border-radius:2px;background:var(--violet-light);transition:background 0.3s"></div>
+      </div>
+      <span id="strength-label" style="font-size:0.72rem;color:var(--text-light)"></span>
+    </div>
+
+    <label style="display:flex;align-items:flex-start;gap:10px;font-size:0.82rem;color:var(--text-mid);margin-bottom:1.2rem">
+      <input type="checkbox" id="cgv" style="margin-top:2px;accent-color:var(--violet-deep)" />
+      J'accepte les <a href="#" style="color:var(--violet-deep)">conditions générales de vente</a> et la politique de confidentialité.
+    </label>
+
+    <button class="form-btn" onclick="handleRegister()">
+      <i class="fa-solid fa-user-plus"></i> Créer mon compte
+    </button>
+
+    <div class="form-footer">
+      Déjà membre ? <a href="connexion.html">Se connecter</a>
+    </div>
+  </div>
+</main>
+
+<div class="toast-container"></div>
+
+<script src="../javascript/boutique.js"></script>
+<script src="../javascript/auth.js"></script>
+<script>
+  if (isLoggedIn()) window.location.href = "../index.html";
+
+  function togglePassword(id) {
+    const input = document.getElementById(id);
+    const icon = document.getElementById("eye-" + id);
+    if (input.type === "password") {
+      input.type = "text";
+      icon.className = "fa-regular fa-eye-slash";
+    } else {
+      input.type = "password";
+      icon.className = "fa-regular fa-eye";
+    }
+  }
+
+  document.getElementById("password")?.addEventListener("input", function() {
+    const val = this.value;
+    let strength = 0;
+    if (val.length >= 8) strength++;
+    if (/[A-Z]/.test(val)) strength++;
+    if (/[0-9]/.test(val)) strength++;
+    if (/[^A-Za-z0-9]/.test(val)) strength++;
+
+    const colors = ["#e53e3e", "#dd6b20", "#d69e2e", "#38a169"];
+    const labels = ["Faible", "Moyen", "Bon", "Très fort"];
+    for (let i = 1; i <= 4; i++) {
+      document.getElementById("sb" + i).style.background = i <= strength ? colors[strength - 1] : "var(--violet-light)";
+    }
+    document.getElementById("strength-label").textContent = strength > 0 ? labels[strength - 1] : "";
+    document.getElementById("strength-label").style.color = strength > 0 ? colors[strength - 1] : "var(--text-light)";
+  });
+
+  function clearErrors() {
+    ["prenom","nom","email","phone","password","confirm"].forEach(f => {
+      const el = document.getElementById("err-" + f);
+      const input = document.getElementById(f);
+      if (el) { el.textContent = ""; el.classList.remove("show"); }
+      if (input) input.classList.remove("error");
+    });
+    const gen = document.getElementById("general-error");
+    if (gen) gen.style.display = "none";
+  }
+
+  function showError(field, msg) {
+    const el = document.getElementById("err-" + field);
+    const input = document.getElementById(field);
+    if (el) { el.textContent = msg; el.classList.add("show"); }
+    if (input) input.classList.add("error");
+  }
+
+  function handleRegister() {
+    clearErrors();
+    const prenom = document.getElementById("prenom").value.trim();
+    const nom = document.getElementById("nom").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const password = document.getElementById("password").value;
+    const confirm = document.getElementById("confirm").value;
+    const cgv = document.getElementById("cgv").checked;
+
+    if (!cgv) {
+      showToast("⚠ Veuillez accepter les CGV");
+      return;
+    }
+
+    if (password !== confirm) {
+      showError("confirm", "Les mots de passe ne correspondent pas");
+      return;
+    }
+
+    const result = register({ nom, prenom, email, password, phone });
+
+    if (result.success) {
+      document.getElementById("success-msg").classList.add("show");
+      setTimeout(() => window.location.href = "../index.html", 1800);
+    } else {
+      Object.entries(result.errors).forEach(([field, msg]) => {
+        if (field === "general") {
+          const gen = document.getElementById("general-error");
+          gen.textContent = msg; gen.style.display = "block";
+        } else {
+          showError(field, msg);
+        }
+      });
+    }
+  }
+
+  document.getElementById("email")?.addEventListener("blur", function() {
+    if (this.value && !REGEX.email.test(this.value)) showError("email", "Email invalide");
+    else { document.getElementById("err-email").classList.remove("show"); this.classList.remove("error"); }
+  });
+
+  document.getElementById("password")?.addEventListener("blur", function() {
+    if (this.value && !REGEX.password.test(this.value)) showError("password", "Min 8 caractères, 1 majuscule, 1 chiffre");
+    else { document.getElementById("err-password").classList.remove("show"); this.classList.remove("error"); }
+  });
+</script>
+</body>
+</html>

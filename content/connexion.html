@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Connexion — Belnia Bag</title>
+  <link rel="stylesheet" href="../style/main.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    .login-bg {
+      min-height: 100vh; display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .login-visual {
+      background: linear-gradient(135deg, var(--violet-dark) 0%, var(--violet-deep) 60%, #c4a8ff 100%);
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+      padding: 4rem; color: white; position: relative; overflow: hidden;
+    }
+    .login-visual::before {
+      content: ''; position: absolute;
+      width: 500px; height: 500px; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.1);
+      top: -100px; right: -100px;
+    }
+    .login-visual::after {
+      content: ''; position: absolute;
+      width: 300px; height: 300px; border-radius: 50%;
+      background: rgba(255,255,255,0.05);
+      bottom: -50px; left: -50px;
+    }
+    .login-visual h2 { color: white; margin-bottom: 1rem; font-size: 2.5rem; z-index: 1; position: relative; }
+    .login-visual p { color: rgba(255,255,255,0.7); font-size: 1rem; z-index: 1; position: relative; max-width: 360px; text-align: center; }
+    .login-visual-badges {
+      display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+      margin-top: 2.5rem; z-index: 1; position: relative;
+    }
+    .visual-badge {
+      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 100px; padding: 8px 18px;
+      font-size: 0.8rem; color: rgba(255,255,255,0.85); font-weight: 500;
+    }
+    .login-form-side {
+      display: flex; align-items: center; justify-content: center;
+      padding: 3rem 2rem; background: var(--off-white);
+    }
+    .login-card { width: 100%; max-width: 420px; }
+    @media (max-width: 768px) {
+      .login-bg { grid-template-columns: 1fr; }
+      .login-visual { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="custom-cursor"></div>
+
+<div class="login-bg">
+  <div class="login-visual">
+    <a href="../index.html" style="font-family:var(--font-title);font-size:2rem;font-weight:700;color:white;letter-spacing:0.04em;margin-bottom:3rem;position:relative;z-index:1;text-decoration:none">
+      Belnia <span style="color:var(--gold)">Bag</span>
+    </a>
+    <h2>Bienvenue</h2>
+    <p>Connectez-vous pour accéder à votre espace personnel et retrouver vos commandes.</p>
+    <div class="login-visual-badges">
+      <span class="visual-badge">✦ Chanel</span>
+      <span class="visual-badge">✦ Dior</span>
+      <span class="visual-badge">✦ Hermès</span>
+      <span class="visual-badge">✦ Gucci</span>
+      <span class="visual-badge">✦ Louis Vuitton</span>
+      <span class="visual-badge">✦ Saint Laurent</span>
+<span class="visual-badge">✦ Jacquemus</span>
+    </div>
+  </div>
+
+  <div class="login-form-side">
+    <div class="login-card">
+      <h2 class="form-title">Se connecter</h2>
+      <p class="form-subtitle">Accédez à votre espace Belnia Bag</p>
+
+      <div class="success-msg" id="success-msg">
+        <i class="fa-solid fa-circle-check"></i> Connexion réussie ! Redirection…
+      </div>
+
+      <div id="general-error" style="display:none;background:#fff5f5;border:1px solid #feb2b2;border-radius:8px;padding:12px 16px;font-size:0.85rem;color:#c53030;margin-bottom:1.2rem;align-items:center;gap:8px">
+        <i class="fa-solid fa-circle-exclamation"></i>
+        <span id="general-error-text"></span>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="email">Email</label>
+        <input type="email" class="form-input" id="email" placeholder="votrenom@gmail.com" autocomplete="email" />
+        <span class="error-msg" id="err-email"></span>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="password">Mot de passe</label>
+        <div class="password-wrap">
+          <input type="password" class="form-input" id="password" placeholder="Votre mot de passe" autocomplete="current-password" />
+          <button type="button" class="toggle-pass" onclick="togglePassword()">
+            <i class="fa-regular fa-eye" id="eye-icon"></i>
+          </button>
+        </div>
+        <span class="error-msg" id="err-password"></span>
+      </div>
+
+      <div style="display:flex;justify-content:flex-end;margin-bottom:1.5rem">
+        <a href="#" style="font-size:0.8rem;color:var(--violet-deep)">Mot de passe oublié ?</a>
+      </div>
+
+      <button class="form-btn" onclick="handleLogin()">
+        <i class="fa-solid fa-arrow-right-to-bracket"></i> Se connecter
+      </button>
+
+      <div style="background:var(--violet-pale);border:var(--border);border-radius:var(--radius-sm);padding:1rem;margin-top:1.2rem;font-size:0.78rem;color:var(--text-mid)">
+        <strong style="color:var(--violet-deep)">Compte démo :</strong><br>
+        Email : <code>admin@belniabag.com</code><br>
+        Mot de passe : <code>Admin123</code>
+      </div>
+
+      <div class="divider"><span>ou</span></div>
+
+      <div class="form-footer">
+        Pas encore membre ? <a href="inscription.html">Créer un compte</a>
+      </div>
+
+      <div style="text-align:center;margin-top:1rem">
+        <a href="../index.html" style="font-size:0.8rem;color:var(--text-light)">
+          <i class="fa-solid fa-arrow-left"></i> Retour à l'accueil
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container"></div>
+
+<script src="../javascript/boutique.js"></script>
+<script src="../javascript/auth.js"></script>
+<script>
+  if (isLoggedIn()) window.location.href = "../index.html";
+
+  function togglePassword() {
+    const input = document.getElementById("password");
+    const icon = document.getElementById("eye-icon");
+    if (input.type === "password") {
+      input.type = "text"; icon.className = "fa-regular fa-eye-slash";
+    } else {
+      input.type = "password"; icon.className = "fa-regular fa-eye";
+    }
+  }
+
+  function clearErrors() {
+    ["email","password"].forEach(f => {
+      const el = document.getElementById("err-" + f);
+      const input = document.getElementById(f);
+      if (el) { el.textContent = ""; el.classList.remove("show"); }
+      if (input) input.classList.remove("error");
+    });
+    document.getElementById("general-error").style.display = "none";
+  }
+
+  function showFieldError(field, msg) {
+    const el = document.getElementById("err-" + field);
+    const input = document.getElementById(field);
+    if (el) { el.textContent = msg; el.classList.add("show"); }
+    if (input) input.classList.add("error");
+  }
+
+  function handleLogin() {
+    clearErrors();
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+    const result = login(email, password);
+
+    if (result.success) {
+      document.getElementById("success-msg").classList.add("show");
+      setTimeout(() => {
+        const redirect = new URLSearchParams(window.location.search).get("redirect") || "../index.html";
+        window.location.href = redirect;
+      }, 1400);
+    } else {
+      Object.entries(result.errors).forEach(([field, msg]) => {
+        if (field === "general") {
+          const genEl = document.getElementById("general-error");
+          document.getElementById("general-error-text").textContent = msg;
+          genEl.style.display = "flex";
+        } else {
+          showFieldError(field, msg);
+        }
+      });
+    }
+  }
+
+  document.addEventListener("keydown", e => {
+    if (e.key === "Enter") handleLogin();
+  });
+</script>
+</body>
+</html>
